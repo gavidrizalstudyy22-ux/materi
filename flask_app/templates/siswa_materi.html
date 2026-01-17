@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Materi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Materi Mata Kuliah</h2>
+
+{% for m in materi %}
+<div class="card">
+    <h3>{{ m.judul }}</h3>
+    <p>{{ m.deskripsi }}</p>
+
+    {% if m.tipe == "file" %}
+
+        <!-- PDF / DOC / DOCX -->
+        {% if m.file.endswith('.pdf') %}
+            <!-- PDF langsung -->
+            <a href="/view/{{ m.file }}" target="_blank">👁 Lihat Materi</a> |
+            <a href="/download/{{ m.file }}">⬇ Download</a>
+
+        {% else %}
+            <!-- DOC / DOCX pakai Google Docs Viewer -->
+            <a href="https://docs.google.com/gview?url={{ request.url_root }}view/{{ m.file }}&embedded=true"
+               target="_blank">
+               👁 Lihat Materi
+            </a> |
+            <a href="/download/{{ m.file }}">⬇ Download</a>
+        {% endif %}
+
+    {% elif m.tipe == "video" %}
+
+        <!-- VIDEO -->
+        <iframe width="560" height="315"
+            src="{{ m.link }}"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+
+    {% else %}
+
+        <!-- LINK -->
+        <a href="{{ m.link }}" target="_blank">🔗 Buka Materi</a>
+
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>

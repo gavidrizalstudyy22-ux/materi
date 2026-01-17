@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Mata Kuliah</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Pilih Mata Kuliah</h2>
+
+<ul>
+    {% for mk in matakuliah %}
+    <li>
+        <a href="/siswa/materi/{{ mk }}">{{ mk }}</a>
+    </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
